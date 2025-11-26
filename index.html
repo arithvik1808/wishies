@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Minieeee 🎀💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&family:Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg,#ffdde6,#ffeef7,#ffd6ec);
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+/* whole column */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 30px 12px 40px;
+  gap: 18px;
+}
+
+/* PHOTO CARD (top) */
+.photo-card{
+  max-width: 420px;
+  width: 100%;
+  background: #fff7fb;
+  padding: 22px 22px 26px;
+  border-radius: 22px;
+  position: relative;
+  box-shadow: 0 10px 35px rgba(255,140,175,0.35);
+}
+
+h1{
+  text-align:center;
+  font-size: 2.2rem;
+  font-family: "Playfair Display", serif;
+  color:#d44e87;
+  text-shadow:0 0 10px rgba(255,150,190,0.55);
+}
+
+.subtitle{
+  text-align:center;
+  font-size: .9rem;
+  color:#9a5d64;
+  margin-bottom:10px;
+}
+
+/* Krishna sticker */
+.krishna{
+  width:90px;
+  position:absolute;
+  bottom:-12px;
+  left:-10px;
+  animation:bob 3s infinite ease-in-out alternate;
+}
+@keyframes bob{
+  from{transform:translateY(3px);}
+  to{transform:translateY(-6px);}
+}
+
+/* slideshow box */
+.photo-area{
+  position:relative;
+  margin:22px auto 0;
+  width:100%;
+  height:300px;
+  overflow:hidden;              /* <- nothing can go outside this box */
+}
+
+/* polaroid card */
+.polaroid{
+  --angle: 0deg;
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:82%;
+  background:#fff;
+  padding:10px;
+  border-radius:10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  opacity:0;
+  transition:opacity 1.1s ease-in-out, transform 1.1s ease-in-out;
+  transform:translate(-50%, -50%) scale(1.04) rotate(var(--angle));
+}
+
+.polaroid.active{
+  opacity:1;
+  transform:translate(-50%, -50%) scale(1) rotate(var(--angle));
+}
+
+/* random tilts */
+.style1{ --angle:-4deg; }
+.style2{ --angle:3deg; }
+.style3{ --angle:-2deg; }
+.style4{ --angle:4deg; }
+.style5{ --angle:-1deg; }
+
+/* image */
+.polaroid img.photo{
+  width:100%;
+  border-radius:8px;
+}
+
+/* tape */
+.tape{
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%) rotate(-5deg);
+  width:90px;
+  height:26px;
+  background:rgba(255,255,255,0.8);
+  border-radius:6px;
+  box-shadow:0 4px 6px rgba(0,0,0,0.15);
+  border:1px dashed rgba(255,170,190,0.9);
+}
+
+/* MESSAGE CARD (bottom, completely separate) */
+.message-card{
+  max-width: 420px;
+  width:100%;
+  background:#fffdfd;
+  padding:20px 20px 24px;
+  border-radius:20px;
+  box-shadow:0 8px 25px rgba(255,150,190,0.25);
+  text-align:center;
+}
+
+.message,
+.ending{
+  font-family:"Dancing Script",cursive;
+  font-size:1.3rem;
+  color:#804957;
+  line-height:1.6;
+}
+.ending{
+  margin-top:10px;
+  color:#b25974;
+}
+
+/* floating emojis */
+.float{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:-1;
+}
+.emoji{
+  position:absolute;
+  font-size:28px;
+  opacity:.6;
+  animation:floatUp 9s infinite linear;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-20vh);}
+}
+
+/* music button */
+#musicBtn{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  font-size:24px;
+  border:none;
+  background:#fff;
+  padding:10px 12px;
+  border-radius:50%;
+  box-shadow:0 0 15px pink;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="float" id="float"></div>
+
+<div class="page">
+
+  <!-- TOP PHOTO CARD -->
+  <div class="photo-card">
+    <img src="krishna.png" class="krishna" alt="Krishna"/>
+
+    <h1>Happy Birthday Minieeee 🎀💗</h1>
+    <p class="subtitle">my scrapbook version of you 🤍✨</p>
+
+    <div class="photo-area">
+      <div class="polaroid style1 active">
+        <div class="tape"></div>
+        <img class="photo" src="IMG1.jpg" alt="photo 1">
+      </div>
+
+      <div class="polaroid style2">
+        <div class="tape"></div>
+        <img class="photo" src="IMG2.jpg" alt="photo 2">
+      </div>
+
+      <div class="polaroid style3">
+        <div class="tape"></div>
+        <img class="photo" src="IMG3.jpg" alt="photo 3">
+      </div>
+
+      <div class="polaroid style4">
+        <div class="tape"></div>
+        <img class="photo" src="IMG4.jpg" alt="photo 4">
+      </div>
+
+      <div class="polaroid style5">
+        <div class="tape"></div>
+        <img class="photo" src="IMG5.jpg" alt="photo 5">
+      </div>
+
+      <div class="polaroid style1">
+        <div class="tape"></div>
+        <img class="photo" src="IMG6.jpg" alt="photo 6">
+      </div>
+
+      <div class="polaroid style2">
+        <div class="tape"></div>
+        <img class="photo" src="IMG7.jpg" alt="photo 7">
+      </div>
+
+      <div class="polaroid style3">
+        <div class="tape"></div>
+        <img class="photo" src="IMG8.jpg" alt="photo 8">
+      </div>
+
+      <div class="polaroid style4">
+        <div class="tape"></div>
+        <img class="photo" src="IMG9.jpg" alt="photo 9">
+      </div>
+
+      <div class="polaroid style5">
+        <div class="tape"></div>
+        <img class="photo" src="IMG10.jpg" alt="photo 10">
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM MESSAGE CARD -->
+  <div class="message-card">
+    <div class="message">
+      You are the sweetest and most honest person I’ve ever met. <br>
+      Stay happy and never stop being the beautiful person you truly are. <br>
+      Wishing you another year full of soft moments, love, laughter <br>
+      and endless joy 💗✨
+    </div>
+
+    <div class="ending">
+      You're stuck with me forever… no returns, no exchange options 😌💗
+    </div>
+  </div>
+
+</div>
+
+<audio id="song" loop>
+  <source src="https://files.catbox.moe/9fvhqp.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" onclick="toggleMusic()">🎶</button>
+
+<script>
+// slideshow
+let slides = document.querySelectorAll(".polaroid");
+let i = 0;
+setInterval(()=>{
+  slides[i].classList.remove("active");
+  i = (i+1)%slides.length;
+  slides[i].classList.add("active");
+},3500);
+
+// floating emojis
+const float = document.getElementById("float");
+const icons=["🦋","💗","✨","🌸","🩷"];
+for(let j=0;j<18;j++){
+  let s=document.createElement("span");
+  s.className="emoji";
+  s.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(6+Math.random()*6)+"s";
+  float.appendChild(s);
+}
+
+// music
+let m=false;
+function toggleMusic(){
+  let audio=document.getElementById("song");
+  m ? audio.pause() : audio.play();
+  m=!m;
+}
+</script>
+
+</body>
+</html>
